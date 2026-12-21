@@ -1,0 +1,3 @@
+pack: .              # this repo is the pack, and holds the wiki
+repos: []            # wiki-seed adds each repo as a team onboards it
+engine: "0.7.1"      # the oldest jungle-code this repo needs

@@ -1,0 +1,14 @@
+name: tdd
+description: One piece of work, red → green → review. `jungle run "<task>"` runs it on a task.
+steps:
+  - id: red
+    agent: dev_red
+    check: python3 "$JUNGLE_WORKFLOW_DIR/tdd_red.py"   # jungle gate, then the AC-n check
+  - id: green
+    agent: dev_green
+    needs: [red]
+    check: jungle gate --except tests --expect pass   # anything but the tests: code, README, config
+  - id: review
+    agent: reviewer
+    needs: [red, green]
+    back_to: green
