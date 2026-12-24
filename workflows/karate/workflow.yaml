@@ -1,0 +1,11 @@
+name: karate
+description: Stage 8 of a feature. One Karate scenario per use case in flows.md, with data from openapi.yaml, critiqued. Alone, from a branch that has the code, put intent.md, flows.md and openapi.yaml in changes/<id>/ and `jungle run <id> --workflow karate`.
+steps:
+  - id: karate
+    agent: karate_writer
+    check: python3 "$JUNGLE_WORKFLOW_DIR/karate_check.py"   # tests only, one Scenario per UC-n
+  - id: karate_critique
+    agent: critic
+    template: karate_rubric.md
+    needs: [karate]
+    back_to: karate

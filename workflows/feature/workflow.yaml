@@ -1,0 +1,11 @@
+name: feature
+description: A feature from PRD to reviewed code, on one change. Runs requirements, design and build in turn; each also runs alone. `jungle run "<PRD or its path>" --workflow feature`.
+steps:
+  - id: requirements
+    workflow: requirements
+  - id: design
+    workflow: design
+    needs: [requirements]
+  - id: build
+    workflow: build
+    needs: [design]

@@ -1,0 +1,16 @@
+name: requirements
+description: Stage 1 of a feature. The PRD in the intent becomes requirements.md, with acceptance criteria and non-functional requirements, critiqued, then agreed by the PM and architect.
+steps:
+  - id: requirements
+    agent: design_writer
+    template: requirements.md
+    check: jungle gate --only changes --expect pass --test-cmd true   # documents only, no code
+  - id: critique
+    agent: critic
+    template: requirements_rubric.md
+    needs: [requirements]
+    back_to: requirements
+  - id: review
+    human: PM and architect, agree the requirements and answer their open questions; nothing is designed until you approve.
+    needs: [critique]
+    back_to: requirements

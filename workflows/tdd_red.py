@@ -1,12 +1,14 @@
-"""The tdd example's red check: `jungle gate --only tests --expect fail`, then every AC-n of the piece in
-.jungle/out/item.md has a test named with it (`test_ac_3_…`, `AC-3 …`) on the change's branch, and each AC that the
-step's added lines name has a failing test. The first time, that's every AC. When a later step's finding sends the
-piece back, its tests already pass, and red adds a test that fails for the finding: only that AC must fail.
+"""The red check: `jungle gate --only tests --expect fail`, then every AC-n of the piece in .jungle/out/item.md, or of
+the document named as the argument, has a test named with it (`test_ac_3_…`, `AC-3 …`) on the change's branch, and
+each AC that the step's added lines name has a failing test. The first time, that's every AC. When a later step's
+finding sends the piece back, its tests already pass, and red adds a test that fails for the finding: only that AC
+must fail.
 
-    check: python3 "$JUNGLE_WORKFLOW_DIR/tdd_red.py"
+    check: python3 "$JUNGLE_WORKFLOW_DIR/../tdd_red.py"                                      # tdd: the piece of work
+    check: python3 "$JUNGLE_WORKFLOW_DIR/../tdd_red.py" "$JUNGLE_CHANGE_DIR/requirements.md"  # tests: the whole change
 
-Standard library only, so any python3 runs it. The runner sets $JUNGLE_WORKFLOW_DIR, this file's folder, for every
-`run` and `check` of the workflow.
+Shared by the tdd and tests workflows, so it sits in workflows/ beside their folders. Standard library only, so any
+python3 runs it. The runner sets $JUNGLE_WORKFLOW_DIR, the running workflow's folder, for every `run` and `check`.
 """
 import os
 import re
@@ -25,7 +27,7 @@ def main() -> int:
     if gate.returncode:
         print(out)
         return 1
-    item = Path(".jungle/out/item.md")
+    item = Path(sys.argv[1] if len(sys.argv) > 1 else ".jungle/out/item.md")
     ids = list(dict.fromkeys(re.findall(r"\bAC-(\d+)\b", item.read_text()))) if item.is_file() else []
     # What changed, as the gate saw it (it stages everything): the files on the change's branch, since the commit before
     # the one that added the intent, leaving out the change folder; and the lines this step added, since $JUNGLE_BASE.

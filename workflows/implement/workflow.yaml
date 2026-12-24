@@ -1,0 +1,11 @@
+name: implement
+description: Stage 7 of a feature. The code that passes the approved tests, without changing them, with a code and security review. Alone, from a branch that has the tests, put intent.md and the design in changes/<id>/ and `jungle run <id> --workflow implement`.
+steps:
+  - id: implement
+    agent: dev_green
+    check: jungle gate --except tests --expect pass   # the approved tests can't change
+  - id: code_review
+    agent: [reviewer, critic]
+    template: code_rubric.md
+    needs: [implement]
+    back_to: implement

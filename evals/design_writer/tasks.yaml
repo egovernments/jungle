@@ -1,0 +1,7 @@
+agent: design_writer
+repo: <org>/<payment-service repo>@<commit>   # TODO: a real service repo and commit
+inputs: {requirements.md: cases/receipts/requirements.md, blocks.md: cases/receipts/blocks.md, openapi.yaml: cases/receipts/openapi.yaml, flows.md: cases/receipts/flows.md}
+checks:
+  - run: jungle check design.md --template design.md
+  - run: "grep -Eq '^### W1: ' design.md && grep -q 'UC-1' design.md && grep -q 'UC-2' design.md"
+  - ask: Does each W task touch one service and stay small enough for one PR, and does the design name a metric or alert for receipt latency (NFR-1)?

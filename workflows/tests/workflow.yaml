@@ -1,0 +1,15 @@
+name: tests
+description: Stage 6 of a feature. Failing unit tests for every AC-n in requirements.md, critiqued, then approved by the developer before any code. Alone, put intent.md and the approved design in changes/<id>/ and `jungle run <id> --workflow tests`.
+steps:
+  - id: tests
+    agent: dev_red
+    check: python3 "$JUNGLE_WORKFLOW_DIR/../tdd_red.py" "$JUNGLE_CHANGE_DIR/requirements.md"   # tests only, one failing per AC-n
+  - id: tests_critique
+    agent: critic
+    template: tests_rubric.md
+    needs: [tests]
+    back_to: tests
+  - id: review
+    human: Developer, review the failing tests; no code is written until you approve them.
+    needs: [tests_critique]
+    back_to: tests

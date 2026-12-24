@@ -1,0 +1,12 @@
+name: api
+description: Stage 3 of a feature. The API, api.md and its OpenAPI 3.0 openapi.yaml, from requirements.md and blocks.md, critiqued. Alone, put intent.md and those two in changes/<id>/ and `jungle run <id> --workflow api`.
+steps:
+  - id: api
+    agent: design_writer
+    template: api.md                  # and openapi.yaml beside it
+    check: jungle gate --only changes --expect pass --test-cmd true && python3 "$JUNGLE_WORKFLOW_DIR/../openapi_check.py"
+  - id: api_critique
+    agent: critic
+    template: api_rubric.md
+    needs: [api]
+    back_to: api
