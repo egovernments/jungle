@@ -1,0 +1,24 @@
+openapi: 3.0.3
+info: {title: Payment receipts, version: "1.0"}
+paths:
+  /payments/{paymentId}/receipt:
+    get:
+      operationId: getPaymentReceipt
+      parameters:
+        - {name: paymentId, in: path, required: true, schema: {type: string}, example: PAY-2026-000123}
+      responses:
+        "200":
+          description: the receipt
+          content:
+            application/pdf:
+              schema: {type: string, format: binary}
+        "403":
+          description: not the payer or the paying office
+          content:
+            application/json:
+              example: {code: FORBIDDEN, message: Not allowed to read this receipt}
+        "404":
+          description: no such payment, or it was cancelled
+          content:
+            application/json:
+              example: {code: NOT_FOUND, message: No receipt for PAY-2026-000999}

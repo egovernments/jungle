@@ -1,0 +1,16 @@
+name: tasks
+description: Stage 5 of a feature. The technical design and its tasks, design.md, critiqued, then the whole design approved by the architect and tech lead. Alone, put intent.md and the documents of stages 1-4 in changes/<id>/ and `jungle run <id> --workflow tasks`.
+steps:
+  - id: tasks
+    agent: design_writer
+    template: design.md
+    check: jungle gate --only changes --expect pass --test-cmd true
+  - id: tasks_critique
+    agent: critic
+    template: design_rubric.md
+    needs: [tasks]
+    back_to: tasks
+  - id: review
+    human: Architect and tech lead, approve the design (blocks.md, api.md and openapi.yaml, flows.md, design.md) and answer its open questions; nothing is built until you approve.
+    needs: [tasks_critique]
+    back_to: tasks

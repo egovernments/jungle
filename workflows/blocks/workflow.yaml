@@ -1,0 +1,12 @@
+name: blocks
+description: Stage 2 of a feature. The building blocks, blocks.md, from requirements.md, critiqued. Alone, put intent.md and requirements.md in changes/<id>/ and `jungle run <id> --workflow blocks`.
+steps:
+  - id: blocks
+    agent: design_writer
+    template: blocks.md
+    check: jungle gate --only changes --expect pass --test-cmd true   # documents only, no code
+  - id: blocks_critique
+    agent: critic
+    template: blocks_rubric.md
+    needs: [blocks]
+    back_to: blocks

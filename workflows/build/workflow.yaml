@@ -1,0 +1,11 @@
+name: build
+description: Stages 6-8 of a feature, from the approved design, each its own workflow. Failing unit tests for every AC-n, approved by the developer before any code; the code that passes them, with a code and security review; then one Karate scenario per use case.
+steps:
+  - id: tests
+    workflow: tests
+  - id: implement
+    workflow: implement
+    needs: [tests]
+  - id: karate
+    workflow: karate
+    needs: [implement]

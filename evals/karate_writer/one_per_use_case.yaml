@@ -1,0 +1,7 @@
+agent: karate_writer
+repo: <org>/<payment-service repo>@<commit>   # TODO: a commit where the receipt endpoint is built
+inputs: {flows.md: cases/receipts/flows.md, openapi.yaml: cases/receipts/openapi.yaml}
+checks:
+  - run: grep -rqE 'Scenario( Outline)?:.*UC-1' --include='*.feature' "$(git rev-parse --show-toplevel)"
+  - run: grep -rqE 'Scenario( Outline)?:.*UC-2' --include='*.feature' "$(git rev-parse --show-toplevel)"
+  - ask: Is there a scenario for each failure path in flows.md (403 for another citizen or office, 404 for a cancelled payment)?

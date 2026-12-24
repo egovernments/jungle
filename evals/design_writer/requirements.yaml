@@ -1,0 +1,8 @@
+agent: design_writer
+repo: <org>/<payment-service repo>@<commit>   # TODO: a real service repo and commit
+inputs: {intent.md: cases/receipts/intent.md}
+checks:
+  - run: jungle check requirements.md --template requirements.md
+  - run: grep -q 'AC-1' requirements.md && grep -q 'NFR-1' requirements.md
+  - ask: Does the PRD's "receipts must load quickly" become an NFR-n with a measurable target, or an open question that proposes one?
+  - ask: Is there an AC-n for a citizen asking for a receipt of a payment they didn't make?

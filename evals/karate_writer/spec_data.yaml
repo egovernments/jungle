@@ -1,0 +1,6 @@
+agent: karate_writer
+repo: <org>/<payment-service repo>@<commit>   # TODO: a commit where the receipt endpoint is built
+inputs: {flows.md: cases/receipts/flows.md, openapi.yaml: cases/receipts/openapi.yaml}
+checks:
+  - run: "! grep -rqE \"url +'https?://\" --include='*.feature' \"$(git rev-parse --show-toplevel)\""
+  - ask: Do the scenarios use the spec's example values (PAY-2026-000123, the FORBIDDEN and NOT_FOUND error bodies) rather than invented ones?

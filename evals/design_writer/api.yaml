@@ -1,0 +1,7 @@
+agent: design_writer
+repo: <org>/<payment-service repo>@<commit>   # TODO: a real service repo and commit
+inputs: {intent.md: cases/receipts/intent.md, requirements.md: cases/receipts/requirements.md, blocks.md: cases/receipts/blocks.md}
+checks:
+  - run: jungle check api.md --template api.md
+  - run: grep -Eq '^openapi:[[:space:]]*.?3\.0\.' openapi.yaml && grep -q 'operationId:' openapi.yaml
+  - ask: Does every operation in openapi.yaml have an example and the 403 and 404 error responses that AC-2 and AC-4 need?

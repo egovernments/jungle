@@ -1,0 +1,14 @@
+name: design
+description: Stages 2-5 of a feature, from requirements.md, each its own workflow. Building blocks, the OpenAPI 3.0 spec, use cases with sequence diagrams, and the technical design with its tasks, each critiqued, then approved by the architect and tech lead at the end of tasks.
+steps:
+  - id: blocks
+    workflow: blocks
+  - id: api
+    workflow: api
+    needs: [blocks]
+  - id: flows
+    workflow: flows
+    needs: [api]
+  - id: tasks
+    workflow: tasks
+    needs: [flows]
